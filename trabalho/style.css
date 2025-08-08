@@ -1,0 +1,106 @@
+body.lilac-theme {
+  background: url("fundo-flores.jpg") no-repeat bottom center fixed;
+  background-size: cover;
+  color: #4b0082;
+  font-family: "Comic Sans MS", cursive, sans-serif;
+  min-height: 100vh;
+}
+
+body.lilac-theme::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(247, 240, 255, 0.92);
+  z-index: -1;
+}
+
+.card-custom {
+  background-color: rgba(255, 255, 255, 0.85);
+  border: 2px solid #e0c3fc;
+  border-radius: 20px;
+}
+
+.btn-theme {
+  background-color: #d6b3ff;
+  color: #4b0082;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 16px;
+  font-weight: bold;
+}
+
+.btn-theme:hover {
+  background-color: #c49aff;
+  color: white;
+}
+
+.dark-mode {
+  background-color: #1c1c2e !important;
+  color: white;
+}
+
+.dark-mode .card-custom {
+  background-color: #2e2e4d;
+  border-color: #555;
+}
+
+.dark-mode .btn-theme {
+  background-color: #7b5fc9;
+  color: white;
+}
+
+.login-box {
+  background-color: rgba(255, 255, 255, 0.85);
+  border-radius: 25px;
+  max-width: 350px;
+  width: 100%;
+  backdrop-filter: blur(5px);
+}
+
+.btn-theme {
+  background-color: #d6b3ff;
+  color: #4b0082;
+  border: none;
+  border-radius: 20px;
+  padding: 10px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.btn-theme:hover {
+  background-color: #c49aff;
+  color: white;
+  transform: scale(1.05);
+}
+
+body.lilac-theme {
+  background: url("fundo-flores.jpg") no-repeat bottom center fixed;
+  background-size: cover;
+  font-family: "Comic Sans MS", cursive, sans-serif;
+  color: #4b0082;
+  min-height: 100vh;
+}
+
+body.lilac-theme::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(93, 55, 134, 0.92);
+  z-index: -1;
+}
+
+.btn-theme-outline {
+  background-color: transparent;
+  color: #4b0082;
+  border: 2px solid #d6b3ff;
+  border-radius: 20px;
+  padding: 10px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.btn-theme-outline:hover {
+  background-color: #e6ccff;
+  color: #4b0082;
+}
+

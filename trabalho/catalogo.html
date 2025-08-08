@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo Fofo 💜</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+
+<body class="bg-light lilac-theme">
+
+  <nav class="navbar navbar-expand-lg navbar-light" style="background-color: #d6b3ff; border-radius: 0 0 15px 15px;">
+    <div class="container">
+      <a class="navbar-brand text-purple fw-bold" href="menu.html">Catálogo Fofo 💜</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Alternar navegação">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link text-purple fw-semibold" href="menu.html">Início</a>
+          </li>
+          
+          <li class="nav-item">
+            <a class="nav-link text-purple fw-semibold" href="sobre.html">Sobre</a> 
+          </li>
+          
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="text-center mt-3">
+    <button class="btn btn-theme" onclick="trocarTema()">🌙 Trocar Tema</button>
+  </div>
+
+  <div class="container mt-4">
+    <div class="row" id="catalogoContainer"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    function trocarTema() {
+      document.body.classList.toggle("dark-mode");
+    }
+
+    function exibirCatalogo() {
+      const container = document.getElementById("catalogoContainer");
+      catalogo.forEach(item => {
+        container.innerHTML += `
+          <div class="col-md-4 mb-4">
+            <div class="card card-custom p-3 shadow">
+              <img src="${item.imagem}" class="card-img-top rounded">
+              <div class="card-body">
+                <h5 class="card-title">${item.nome}</h5>
+                <p>${item.descricao}</p>
+                <p><strong>Nota:</strong> ${item.nota}</p>
+                <button class="btn btn-theme" onclick="verDetalhes(${item.id})">Ver mais</button>
+              </div>
+            </div>
+          </div>`;
+      });
+    }
+
+    function verDetalhes(id) {
+      localStorage.setItem("detalheId", id);
+      window.location.href = "detalhes.html";
+    }
+
+    exibirCatalogo();
+  </script>
+
+  <style>
+    body.lilac-theme {
+      background-color: #f7f0ff;
+      color: #4b0082;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+    }
+
+    .card-img-top {
+    width: 100%;
+    height: 550px;
+    object-fit: cover;
+  }
+
+    .btn-theme {
+      background-color: #d6b3ff;
+      color: #4b0082;
+      border: none;
+      border-radius: 20px;
+      padding: 8px 16px;
+      font-weight: bold;
+    }
+
+    .btn-theme:hover {
+      background-color: #c49aff;
+      color: white;
+    }
+
+    .card-custom {
+      background-color: #f3e8ff;
+      border: 2px solid #e0c3fc;
+      border-radius: 20px;
+    }
+
+    .dark-mode {
+      background-color: #1c1c2e !important;
+      color: white;
+    }
+
+    .dark-mode .card-custom {
+      background-color: #2e2e4d;
+      border-color: #555;
+      color: white;
+    }
+
+    .dark-mode .btn-theme {
+      background-color: #7b5fc9;
+      color: white;
+    }
+
+    .text-purple {
+      color: #8415d3 !important;
+    }
+  </style>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
